@@ -32,7 +32,7 @@ permissions:
 jobs:
     test:
         name: Test
-        runs-on: ubuntu-latest
+        runs-on: [self-hosted, linux, x64]
         timeout-minutes: 25
         steps:
 
@@ -78,7 +78,7 @@ jobs:
 
     check-coverage:
         needs: test
-        runs-on: ubuntu-latest
+        runs-on: [self-hosted, linux, x64]
         timeout-minutes: 10
         name: Check Coverage
         steps:

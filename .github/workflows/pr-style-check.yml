@@ -16,7 +16,7 @@ permissions:
 jobs:
   description:
     name: Description
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     env:
       # Do not use ${{ github.event.pull_request.body }} directly in run command.
@@ -36,7 +36,7 @@ jobs:
 
   title:
     name: Title
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     if: ${{ github.actor != 'dependabot[bot]' }}
     steps:

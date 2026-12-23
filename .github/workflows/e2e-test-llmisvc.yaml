@@ -40,7 +40,7 @@ env:
 jobs:
 
   detect-changes:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     outputs:
       install_methods: ${{ steps.set-matrix.outputs.install_methods }}
@@ -77,7 +77,7 @@ jobs:
           fi
 
   llmisvc-image-build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     steps:
       - name: Checkout source
@@ -128,7 +128,7 @@ jobs:
           if-no-files-found: error
 
   seed-model-cache:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     needs: [llmisvc-image-build]
     steps:
@@ -186,7 +186,7 @@ jobs:
           if-no-files-found: error
 
   seed-image-cache:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     steps:
       - name: Pull and save vLLM CPU image
