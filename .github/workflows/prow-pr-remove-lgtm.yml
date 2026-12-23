@@ -26,7 +26,7 @@ jobs:
     # Keeps the write token out of the job entirely on the majority of pushes,
     # where there is no label to remove.
     if: contains(github.event.pull_request.labels.*.name, 'lgtm')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions:
       pull-requests: write

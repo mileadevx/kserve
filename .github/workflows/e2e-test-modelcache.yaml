@@ -38,7 +38,7 @@ concurrency:
 
 jobs:
   detect-changes:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     outputs:
       install_methods: ${{ steps.set-matrix.outputs.install_methods }}
@@ -75,7 +75,7 @@ jobs:
           fi
 
   kserve-image-build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 25
     steps:
       - name: Checkout source
@@ -158,7 +158,7 @@ jobs:
           if-no-files-found: error
 
   llmisvc-image-build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     steps:
       - name: Checkout source
@@ -201,7 +201,7 @@ jobs:
           if-no-files-found: error
 
   predictor-runtime-build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 70
     steps:
       - name: Checkout source
@@ -252,7 +252,7 @@ jobs:
           if-no-files-found: error
 
   test-modelcache:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 65
     needs: [detect-changes, kserve-image-build, llmisvc-image-build, predictor-runtime-build]
     strategy:

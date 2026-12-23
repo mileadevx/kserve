@@ -29,7 +29,7 @@ concurrency:
 
 jobs:
   detect-changes:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     outputs:
       install_methods: ${{ steps.set-matrix.outputs.install_methods }}
@@ -66,7 +66,7 @@ jobs:
           fi
 
   controller-image-build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 25
     steps:
       - name: Checkout source
@@ -129,7 +129,7 @@ jobs:
           if-no-files-found: error
 
   test-quick-install:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     needs: [detect-changes, controller-image-build]
     strategy:

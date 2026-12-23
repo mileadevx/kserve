@@ -32,7 +32,7 @@ concurrency:
 
 jobs:
   detect-changes:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     outputs:
       install_methods: ${{ steps.set-matrix.outputs.install_methods }}
@@ -69,7 +69,7 @@ jobs:
           fi
 
   kserve-image-build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 25
     steps:
       - name: Checkout source
@@ -152,7 +152,7 @@ jobs:
           if-no-files-found: error
 
   seed-sklearn-modelcar:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [kserve-image-build]
     steps:
       - name: Checkout source
@@ -195,7 +195,7 @@ jobs:
           if-no-files-found: error
 
   predictor-runtime-build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 70
     steps:
       - name: Checkout source
@@ -318,7 +318,7 @@ jobs:
           if-no-files-found: error
 
   explainer-runtime-build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     steps:
       - name: Checkout source
@@ -358,7 +358,7 @@ jobs:
           if-no-files-found: error
 
   graph-tests-images-build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     steps:
       - name: Checkout source
@@ -409,7 +409,7 @@ jobs:
           if-no-files-found: error
 
   test-predictor:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 90
     needs: [detect-changes, kserve-image-build, predictor-runtime-build, seed-sklearn-modelcar]
     strategy:
@@ -506,7 +506,7 @@ jobs:
           name: test-results-predictor-${{ matrix.install-method }}
 
   test-transformer-explainer-mms:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 50
     needs:
       [detect-changes, kserve-image-build, predictor-runtime-build, explainer-runtime-build]
@@ -622,7 +622,7 @@ jobs:
           name: test-results-transformer-explainer-mms-${{ matrix.install-method }}
 
   test-graph:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 60
     needs:
       [detect-changes, kserve-image-build, predictor-runtime-build, graph-tests-images-build]
@@ -727,7 +727,7 @@ jobs:
           name: test-results-graph-${{ matrix.install-method }}
 
   test-path-based-routing:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 45
     needs:
       [detect-changes, kserve-image-build, predictor-runtime-build, explainer-runtime-build]
@@ -854,7 +854,7 @@ jobs:
           name: test-results-path-based-routing-${{ matrix.install-method }}
 
   test-qpext:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 25
     needs: [detect-changes, kserve-image-build, predictor-runtime-build]
     strategy:
@@ -948,7 +948,7 @@ jobs:
           ./test/scripts/gh-actions/status-check.sh
 
   test-with-helm:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     needs: [kserve-image-build]
     steps:
@@ -1017,7 +1017,7 @@ jobs:
           name: test-results-helm
 
   test-raw:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -1178,7 +1178,7 @@ jobs:
           name: test-results-raw-${{ matrix.network-layer }}-${{ matrix.install-method }}
 
   test-autoscaling:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 25
     needs:
       [detect-changes, kserve-image-build, predictor-runtime-build, explainer-runtime-build]
@@ -1288,7 +1288,7 @@ jobs:
           name: test-results-autoscaling-${{ matrix.install-method }}
 
   test-kourier:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 45
     needs:
       [detect-changes, kserve-image-build, predictor-runtime-build, graph-tests-images-build]

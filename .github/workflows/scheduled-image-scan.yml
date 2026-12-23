@@ -12,7 +12,7 @@ concurrency:
 jobs:
   base-image-scan:
     name: scan images
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -62,7 +62,7 @@ jobs:
 
   predictor-image-scan:
     name: scan predictor images
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -112,7 +112,7 @@ jobs:
 
   explainer-image-scan:
     name: scan explainer images
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     strategy:
       fail-fast: false
