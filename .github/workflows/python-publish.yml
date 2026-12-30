@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   publish-kserve:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
 
     steps:
@@ -34,7 +34,7 @@ jobs:
           uv build
           uv publish
   publish-storage:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
 
     steps:
